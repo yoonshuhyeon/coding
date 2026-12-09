@@ -14,9 +14,10 @@ def load_ai_model_cnn():
     model_path = "models/waste_model_cnn.h5"
     label_path = "models/labels.txt"
     
-    # Python 3.13 환경에서 TensorFlow 임포트 시 발생하는 Segmentation Fault 방지 안내
+    # TensorFlow는 Python 3.13에서 프로세스가 종료될 수 있으므로 모델 로드 전에 차단한다.
     if sys.version_info.major == 3 and sys.version_info.minor >= 13:
-        st.warning("⚠️ 현재 Python 3.13 환경입니다. TensorFlow 안정성 문제가 발생할 수 있습니다.")
+        st.warning("⚠️ 현재 Python 3.13 환경입니다. TensorFlow 호환 환경(Python 3.10)을 사용하면 AI 인식을 실행할 수 있습니다.")
+        return None, None
     
     try:
         import tensorflow as tf

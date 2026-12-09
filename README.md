@@ -29,8 +29,12 @@ pip install -r requirements.txt
 ### 실행 방법
 
 ```bash
-streamlit run greenguide.py
+# TensorFlow 호환 환경 권장
+conda activate waste_env
+streamlit run app.py
 ```
+
+TensorFlow를 사용하는 분리수거 인식 기능은 Python 3.13에서 안정적으로 실행되지 않을 수 있습니다.
 
 ## 📂 프로젝트 구조
 
